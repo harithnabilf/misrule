@@ -1,0 +1,122 @@
+{
+  "voice": "en-GB-RyanNeural",
+  "rate": "+15%",
+  "card": "add_across",
+  "expect": {
+    "ask1": "3/4+1/6=4/10",
+    "ask2": "2/5+1/5=3/10",
+    "sealed": "1/2+1/3=2/5",
+    "hook": "1/2+1/3=2/5"
+  },
+  "values": {
+    "NAMED_ADAPTIVE": {
+      "path": "simulated.rows.slip0.1-adaptive.named",
+      "as": "percent"
+    },
+    "MEANQ": {
+      "path": "simulated.rows.slip0.1-adaptive.meanQuestions",
+      "as": "one_decimal"
+    },
+    "BLIND_N": {
+      "path": "blind.pupils"
+    },
+    "BLIND_NAMED": {
+      "path": "blind.named"
+    },
+    "BLIND_INLIB": {
+      "path": "blind.inLibrary"
+    },
+    "BLIND_FALSE": {
+      "path": "blind.falselyNamed"
+    },
+    "BLIND_OUT": {
+      "path": "blind.outsideLibrary"
+    },
+    "BLIND_FALSE_EARLY": {
+      "path": "blind.stopAtFirstVerdict.falselyNamed"
+    }
+  },
+  "segments": [
+    {
+      "id": "hook",
+      "shots": [
+        "hook"
+      ],
+      "text": "Watch the envelope. The next wrong answer was sealed inside before it was given.",
+      "caption": "Demo run: the answers come from a wrong-rule card, not a real pupil."
+    },
+    {
+      "id": "a_wrong",
+      "shots": [
+        "ask1"
+      ],
+      "text": "This pupil thinks three quarters plus one sixth is four tenths. Marking it wrong tells them nothing. Misrule works out why.",
+      "caption": "3/4 + 1/6 = 4/10. Wrong, but why?"
+    },
+    {
+      "id": "b_suspect",
+      "shots": [
+        "ask2"
+      ],
+      "text": "Two fifths plus one fifth. The pupil says three tenths. Each bar is a rule they might be using, and one is well ahead.",
+      "caption": "Each answer moves the bars. It is plain arithmetic you can check by hand."
+    },
+    {
+      "id": "c_envelope",
+      "shots": [
+        "sealed"
+      ],
+      "text": "Now it seals a prediction before it shows the next sum. A half plus a third. The pupil says two fifths. The envelope opens. Same wrong answer.",
+      "caption": "The prediction is sealed before the question is shown."
+    },
+    {
+      "id": "d_name",
+      "shots": [
+        "opened"
+      ],
+      "text": "So it can name the rule. Add the tops, add the bottoms. It feels right, because adding whole numbers has always worked.",
+      "caption": "The rule: add the tops, add the bottoms."
+    },
+    {
+      "id": "e_break",
+      "shots": [
+        "break"
+      ],
+      "text": "Then it tries that rule on a half plus a half. You get two quarters, which is still a half.",
+      "caption": "1/2 + 1/2 = 2/4 by this rule, and 2/4 is a half."
+    },
+    {
+      "id": "f_repair",
+      "shots": [
+        "repair",
+        "retest"
+      ],
+      "text": "These pieces are already the same size, so you can count them together. Then a fresh sum checks it.",
+      "caption": "For the retest in this demo, we typed the right answer."
+    },
+    {
+      "id": "g_note",
+      "shots": [
+        "done"
+      ],
+      "text": "The teacher gets a short note to copy.",
+      "caption": "A note for the teacher."
+    },
+    {
+      "id": "h_eval",
+      "shots": [
+        "evidence"
+      ],
+      "text": "We ran it on simulated pupils who slip one time in ten. It named the right rule for about {NAMED_ADAPTIVE} percent, in {MEANQ} questions on average. Those pupils follow our own rules. On {BLIND_N} invented pupils, with six answers each, it named {BLIND_NAMED} of the {BLIND_INLIB} whose method it knows, and put a wrong name on {BLIND_FALSE} of the other {BLIND_OUT}. Stopping early, as the app does, that rises to {BLIND_FALSE_EARLY} on the same worksheet. No real pupil has used it yet.",
+      "caption": "Simulated pupils follow our own rules. No real pupil has used it yet."
+    },
+    {
+      "id": "i_close",
+      "shots": [
+        "close"
+      ],
+      "text": "Misrule. No AI model runs in it. It was built with Claude Code.",
+      "caption": "Misrule. No AI model runs in it; it was built with Claude Code. Narration: synthetic voice"
+    }
+  ]
+}
