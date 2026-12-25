@@ -20,8 +20,8 @@ button{font:700 17px/28px Andika,Verdana,sans-serif;color:var(--ink);background:
 button.main{background:var(--ink);color:#fff}
 button.main:hover{background:#162b5e}
 button.second:hover,button.plain:hover{background:#eef4fb}
-button.plain{border-color:transparent;font-weight:400;padding:6px 10px;text-decoration:underline;text-underline-offset:4px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+button.plain{background:none;border-color:transparent;font-weight:400;padding:6px 10px;text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 [data-stage=start] #restart,[data-stage=done] #restart{display:none}
 .frac{display:inline-grid;vertical-align:middle;text-align:center;font-size:52px;min-width:56px}
 .frac>span{height:56px;line-height:58px;padding:0 6px}
@@ -37,7 +37,8 @@ button.plain{border-color:transparent;font-weight:400;padding:6px 10px;text-deco
 #num{border-bottom-width:2px;margin-bottom:5px}
 #den{margin-top:5px;position:relative}
 .typed{position:relative}
-.typed::after{content:"";position:absolute;left:-7px;right:-7px;top:65px;height:4px;background:var(--ink)}
+.typed{margin-left:6px}
+.typed::after{content:"";position:absolute;left:-5px;right:-5px;top:65px;height:4px;background:var(--ink)}
 #check{margin-left:28px}
 #msg{min-height:28px;margin:0 0 14px;font-weight:700}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px}
@@ -50,7 +51,7 @@ button.plain{border-color:transparent;font-weight:400;padding:6px 10px;text-deco
 #sofar .hand{font-size:23px}
 .rule{font-size:24px;line-height:36px;margin:0 0 6px}
 .suspects{margin:0 0 14px;padding-left:22px}
-#next{margin-top:6px}
+#next{margin-top:14px}
 /* beliefs */
 #beliefs{background:#fff;padding:0 0 4px}
 #beliefs h2{margin:0 0 6px}
@@ -130,7 +131,8 @@ a{color:var(--ink)}
  #answer{flex-wrap:wrap;row-gap:16px}.typed,.typed input{width:76px}#check{margin-left:0;width:100%}
  .choices{grid-template-columns:1fr;gap:16px}
  [data-stage=start] #env-slot{padding:10px 0 0}[data-stage=start] .envelope{transform:rotate(-4deg)}
- #verdict-stamp{left:215px;font-size:22px}
+ #right{display:contents}[data-stage=opened] #env-slot{order:-1}[data-stage=opened] .envelope{margin:108px 0 0}#env-slot:empty{display:none}
+ #verdict-stamp{left:206px;font-size:20px;padding:4px 10px}
  .mid{flex-wrap:wrap}.mid .frac{min-width:32px;font-size:28px}.mid .op{width:28px;font-size:26px}.mid .small{margin-left:14px}
  #sofar ul{gap:0 20px}#belief-rows li{grid-template-columns:240px 1fr 38px;gap:6px;font-size:13px}
  #note{padding:12px 14px}#note th,#note td{padding-right:16px}#evidence th,#evidence td{padding-right:14px}

@@ -21,6 +21,9 @@ const sum = (q, cls = '') => `${frac([q.a, q.b], cls)}<span class="op">+</span>$
 const cap = s => s[0].toUpperCase() + s.slice(1);
 const labelOf = id => id === 'correct' ? 'Correct method' : id === 'unknown' ? 'No rule I know' : E.ruleById[id].name;
 const pct = p => p < 0.005 ? '<1%' : p > 0.995 ? '>99%' : Math.round(p * 100) + '%';
+// Some rules only show up when the bottoms differ. Say so only if this pupil's answers showed it.
+const LIKE = { a: 2, b: 5, c: 1, d: 5 };
+const onlyUnlike = () => !E.sameValue(E.predict(S.engine, LIKE), S.rule.f(LIKE)) && E.sameValue(E.predict(S.engine, LIKE), E.correctAnswer(LIKE));
 const esc = s => s.replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 function stage(name, html, say = '') {
@@ -144,8 +147,8 @@ function open(ans) {
   const line = `<div class="line">${sum(S.q)}<span class="op">=</span>${frac(ans, 'hand')}</div>`;
   if (S.hit) {
     const r = S.rule;
-    stage('opened', `<h1>You wrote ${plain(ans)}. So did I.</h1>${line}
-      <h2 class="rule">${r.name}</h2><p>${r.says}</p><p><b>Why it makes sense:</b> ${r.feels}</p>
+    stage('opened', `<h1>${plain(guess) === plain(ans) ? `You wrote ${plain(ans)}. So did I.` : `You wrote ${plain(ans)}. I wrote ${plain(guess)}, the same amount.`}</h1>${line}
+      <h2 class="rule">${r.name}</h2><p>${r.says}${S.rule.gate && onlyUnlike() ? ' You only do this when the bottoms are different.' : ''}</p><p><b>Why it makes sense:</b> ${r.feels}</p>
       ${S.card ? `<p class="small">Your card said: ${S.card.name}. ${S.card.id === r.id ? 'It worked that out from your answers alone.' : 'So it named a different rule from your card.'}</p>` : ''}
       <button type="button" id="next" class="main">Test this rule</button>`, `Called it. I wrote ${plain(guess)} and you wrote ${plain(ans)}. ${r.name}. ${r.says}`);
     $('#next').onclick = breakRule;
@@ -188,7 +191,7 @@ function repair() {
     <div class="ruler flat">
       <p class="small">The same two pieces, inside 1 whole</p>
       <div class="strip box"><span class="p1" style="width:${100 * q.a / q.b}%">${frac([q.a, q.b])}</span><span class="p2" style="width:${100 * q.c / q.d}%">${frac([q.c, q.d])}</span></div>
-      <p class="small">${same ? 'Count' : 'Recut'}: every piece is now ${frac([1, L], 'tiny')} of the whole</p>
+      <p class="small">${same ? 'Count' : 'Recut'}: every piece is ${same ? '' : 'now '}${frac([1, L], 'tiny')} of the whole</p>
       <div class="strip cells box">${cells}</div>
     </div>
     <p>${n1} piece${n1 > 1 ? 's' : ''} and ${n2} piece${n2 > 1 ? 's' : ''} make ${n}. The size of each piece stays ${frac([1, L], 'tiny')}, so the bottom number stays ${L}.</p>
@@ -214,7 +217,7 @@ const MOVES = {
   multiply_across: 'Put 1/2 + 1/3 beside 1/2 x 1/3 and ask which answer should be bigger than 1/2.',
   convert_first_only: 'Ask them to write both new fractions out in full before adding anything.',
   convert_second_only: 'Ask them to write both new fractions out in full before adding anything.',
-  additive_scaling: 'Fold a strip to show 1/2 = 2/4 = 3/6 and ask what happens to the top each time the bottom doubles.',
+  additive_scaling: 'Fold a strip to show 1/2 = 2/4, then ask whether 1/2 = 3/4 could also be true, since both have 2 added.',
 };
 
 // What the suspected rule predicts for this pupil, in the form they showed (always, or only when the bottoms differ).
@@ -222,6 +225,7 @@ const rulePredicts = q => S.engine.hs.filter(h => h.rule === S.rule.id).sort((x,
 
 function done(ans) {
   const q = S.q, r = S.rule, right = E.sameValue(ans, E.correctAnswer(q)), old = E.sameValue(ans, r.f(q));
+  const says = r.says.replace(/\bYou\b/g, 'They').replace(/\byou\b/g, 'they') + (r.gate && onlyUnlike() ? ' They only do this when the bottoms are different.' : '');
   const said = right ? "That answer doesn't follow the old rule." : old ? 'That is the old rule again.' : "Not right yet, but it isn't the old rule either.";
   const more = right ? `${plain(ans)} is right.` : `${old ? 'Old habits take a few goes to change.' : ''} ${sumText(q)} is ${plain(E.correctAnswer(q))}.`;
   const hs = S.engine.history, last = hs.length - 1, count = hs.length + 1;
@@ -229,10 +233,10 @@ function done(ans) {
   const after = `After seeing the rule break: ${sumText(q)}, wrote ${plain(ans)}. ${right ? 'Right.' : old ? 'The old rule again.' : 'Wrong, but not the old rule.'}`;
   const caveat = `Based on ${count} answers. Pupils do switch methods, so treat this as a lead to check.`;
   const demo = S.card ? 'Demo: someone was playing a wrong-rule card, so this is not a real pupil.' : '';
-  const text = ['Note for the teacher', demo, `Rule: ${r.name}. ${r.says}`, 'Questions asked:', ...hs.map(h => `  ${sumText(h.q)}: wrote ${plain(h.ans)}, rule predicts ${plain(rulePredicts(h.q))}`), env, after, `Next: ${MOVES[r.id]}`, caveat].filter(Boolean).join('\n');
+  const text = ['Note for the teacher', demo, `Rule: ${r.name}. ${says}`, 'Questions asked:', ...hs.map(h => `  ${sumText(h.q)}: wrote ${plain(h.ans)}, rule predicts ${plain(rulePredicts(h.q))}`), env, after, `Next: ${MOVES[r.id]}`, caveat].filter(Boolean).join('\n');
   stage('done', `<h1>${said}</h1><p class="sub">${more}</p>
     <article id="note"><h2>Note for the teacher</h2>${demo ? `<p class="small">${demo}</p>` : ''}
-      <p><b>${r.name}.</b> ${r.says}</p>
+      <p><b>${r.name}.</b> ${says}</p>
       <table><thead><tr><th scope="col">Question</th><th scope="col">Wrote</th><th scope="col">Rule predicts</th></tr></thead><tbody>
       ${hs.map(h => `<tr><td>${sumText(h.q)}</td><td class="hand">${plain(h.ans)}</td><td>${plain(rulePredicts(h.q))}</td></tr>`).join('')}</tbody></table>
       <p>${env} ${after}</p><p><b>Next:</b> ${MOVES[r.id]}</p><p class="small">${caveat}</p></article>
@@ -258,7 +262,7 @@ function unknown() {
 }
 function unsure() {
   const top = E.beliefs(S.engine).slice(0, 3);
-  ending('unsure', "I'm not sure enough to say.", `<p>After ${S.engine.history.length} answers nothing has passed ${E.SURE * 100}%, or the envelope kept missing. The closest are:</p><ul class="suspects">${top.map(b => `<li>${labelOf(b.rule)}, ${esc(pct(b.p))}</li>`).join('')}</ul><p>Ask the pupil to talk through one answer.</p>`, 'Start again', showStart);
+  ending('unsure', "I'm not sure enough to say.", `<p>${top[0].p < E.SURE ? `After ${S.engine.history.length} answers, no rule has passed ${E.SURE * 100}%.` : `After ${S.engine.history.length} answers, my predictions keep missing.`} The closest are:</p><ul class="suspects">${top.map(b => `<li>${labelOf(b.rule)}, ${esc(pct(b.p))}</li>`).join('')}</ul><p>Ask the pupil to talk through one answer.</p>`, 'Start again', showStart);
 }
 function correct() {
   ending('correct', 'You are using the correct method.', '<p>There is no wrong rule to find here. If you want to see what the app does with one, draw a secret card and follow its rule.</p>', 'Play a wrong rule', () => begin(draw()));
@@ -289,16 +293,17 @@ async function evidence() {
   const el = $('#evidence');
   try {
     const res = await fetch('eval/results.json'); if (!res.ok) return;
-    const r = await res.json(), p = x => Math.round(x * 100) + '%';
+    const r = await res.json(), p = x => (x * 100).toFixed(1) + '%';
     const names = { adaptive: 'This app, choosing each question', worksheet: 'A fixed worksheet', random: 'Random questions' };
     const rows = r.simulated.rows.filter(x => Math.abs(x.slip - 0.1) < 1e-9);
+    const spread = Math.max(...rows.map(x => x.named)) - Math.min(...rows.map(x => x.named));
     const b = r.blind, pub = r.published;
     el.innerHTML = `<h2>How well does it work?</h2>
       <p>No real pupil has used it yet. These are the checks so far.</p>
       <table><caption>Simulated pupils who make a careless slip on 1 answer in 10 (${r.simulated.sessionsPerCell} sessions per row)</caption>
       <thead><tr><th scope="col">How questions are chosen</th><th scope="col">Right rule named</th><th scope="col">Questions needed (mean)</th></tr></thead>
       <tbody>${['adaptive', 'worksheet', 'random'].map(m => rows.find(x => x.method === m)).filter(Boolean).map(x => `<tr><th scope="row">${names[x.method]}</th><td>${p(x.named)}</td><td>${x.meanQuestions.toFixed(1)}</td></tr>`).join('')}</tbody></table>
-      <p class="small">Simulated pupils follow our own rules, so that number flatters it.</p>
+      <p class="small">Simulated pupils follow our own rules, so that number flatters it.${spread < 0.02 ? ' The three rows are close: choosing each question makes little difference here.' : ''}</p>
       <ul><li><b>${b.pupils} invented pupils.</b> An AI agent that hadn't seen the rules made them up. ${b.inLibrary} used a rule this app knows, and it named ${b.named} of those correctly and ${b.wrongRuleNamed} wrongly. ${b.outsideLibrary} did something else: it held back on ${b.correctlyNotNamed} and wrongly named a rule for ${b.falselyNamed}.${b.stopAtFirstVerdict ? ` That uses six answers from each. Stopping at the first verdict, as this app does before the envelope, it wrongly names ${b.stopAtFirstVerdict.falselyNamed} of the ${b.outsideLibrary}.` : ''}</li>
       <li><b>${pub.items} published wrong answers.</b> At least one of its rules explains ${pub.explained}. Of the 11 read from real pupils' handwriting, its rules explain 4. The other ${pub.items - 11} are examples the authors give.</li></ul>`;
     el.hidden = false;
