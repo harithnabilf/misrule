@@ -2,6 +2,10 @@
 
 A pupil writes 3/4 + 1/6 = 4/10. Misrule works out **which wrong rule** produced it, then seals a prediction of their **next** wrong answer in an envelope before they give it.
 
+![The sealed envelope opens and matches the wrong answer](docs/shot-1-envelope.png)
+
+**Demo video (90 s):** https://youtu.be/S9_oi3lfSKg
+
 **Live:** https://harithnabilf.github.io/misrule/ (no login, no AI model, and your answers never leave the browser)
 
 Entry for [ConstructEd 2026](https://constructed-2026.devpost.com/), "Understand and Diagnose". Built on 25 December 2026.
@@ -50,4 +54,4 @@ npx serve .     # or any static server
 
 ## Credits
 
-By Harith Nabil, built with Claude Code and its AI agents (research, code, tests, evaluation). Fonts: Andika (SIL) and Gochi Hand, from Google Fonts. MIT licence.
+By Harith Nabil, built with Claude Code and its AI agents (research, code, tests, evaluation, video). Fonts: Andika (SIL) and Gochi Hand, from Google Fonts. The demo video uses a synthetic voice (edge-tts). MIT licence.

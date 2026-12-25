@@ -31,7 +31,7 @@ When it is confident that no rule fits, it says "I can't name this one". When no
 
 It is plain HTML, CSS and JavaScript on GitHub Pages. There is no AI model in the app, no account and no server, and answers never leave the browser. The engine is about 170 lines: the rules, Bayesian updating, and the search for questions and breaking cases. Each rule is a small function that produces a wrong answer, and there is an allowance for slips and an explicit "no rule I know". Every diagnosis can be checked by hand.
 
-I built it with Claude Code, whose AI agents did the research, code, interface, tests and evaluation. The fonts are Andika and Gochi Hand.
+I built it with Claude Code, whose AI agents did the research, code, interface, tests, evaluation and video. The narrator's voice is synthetic (edge-tts), and the fonts are Andika and Gochi Hand.
 
 ## Does it work? What was measured
 
