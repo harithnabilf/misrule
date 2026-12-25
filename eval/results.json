@@ -1,0 +1,492 @@
+{
+  "date": "2026-12-25",
+  "simulated": {
+    "sessionsPerCell": 4500,
+    "rows": [
+      {
+        "slip": 0,
+        "method": "adaptive",
+        "named": 1,
+        "wrongName": 0,
+        "unsure": 0,
+        "meanQuestions": 2,
+        "nextAnswerHit": 1
+      },
+      {
+        "slip": 0,
+        "method": "worksheet",
+        "named": 1,
+        "wrongName": 0,
+        "unsure": 0,
+        "meanQuestions": 2,
+        "nextAnswerHit": 1
+      },
+      {
+        "slip": 0,
+        "method": "random",
+        "named": 0.9998,
+        "wrongName": 0,
+        "unsure": 0.0002,
+        "meanQuestions": 2.0753,
+        "nextAnswerHit": 1
+      },
+      {
+        "slip": 0.1,
+        "method": "adaptive",
+        "named": 0.9862,
+        "wrongName": 0.0011,
+        "unsure": 0.0127,
+        "meanQuestions": 2.2189,
+        "nextAnswerHit": 0.9003
+      },
+      {
+        "slip": 0.1,
+        "method": "worksheet",
+        "named": 0.9902,
+        "wrongName": 0.0004,
+        "unsure": 0.0093,
+        "meanQuestions": 2.2822,
+        "nextAnswerHit": 0.8992
+      },
+      {
+        "slip": 0.1,
+        "method": "random",
+        "named": 0.9844,
+        "wrongName": 0.0018,
+        "unsure": 0.0138,
+        "meanQuestions": 2.27,
+        "nextAnswerHit": 0.8993
+      },
+      {
+        "slip": 0.2,
+        "method": "adaptive",
+        "named": 0.9376,
+        "wrongName": 0.0031,
+        "unsure": 0.0593,
+        "meanQuestions": 2.4493,
+        "nextAnswerHit": 0.8019
+      },
+      {
+        "slip": 0.2,
+        "method": "worksheet",
+        "named": 0.9522,
+        "wrongName": 0.0076,
+        "unsure": 0.0402,
+        "meanQuestions": 2.6222,
+        "nextAnswerHit": 0.7985
+      },
+      {
+        "slip": 0.2,
+        "method": "random",
+        "named": 0.9424,
+        "wrongName": 0.0047,
+        "unsure": 0.0529,
+        "meanQuestions": 2.504,
+        "nextAnswerHit": 0.802
+      }
+    ]
+  },
+  "blind": {
+    "pupils": 30,
+    "inLibrary": 19,
+    "named": 19,
+    "wrongRuleNamed": 0,
+    "outsideLibrary": 11,
+    "correctlyNotNamed": 8,
+    "falselyNamed": 3,
+    "stopAtFirstVerdict": {
+      "named": 19,
+      "wrongRuleNamed": 0,
+      "correctlyNotNamed": 4,
+      "falselyNamed": 7,
+      "falselyNamedIds": [
+        "P03:correct",
+        "P04:correct",
+        "P13:add_across",
+        "P15:add_across",
+        "P16:correct",
+        "P19:keep_smaller",
+        "P20:add_across"
+      ]
+    },
+    "cases": [
+      {
+        "id": "P01",
+        "label": "correct",
+        "verdict": "correct",
+        "belief": 1,
+        "ok": true,
+        "leaning": "correct"
+      },
+      {
+        "id": "P02",
+        "label": "tops_over_common",
+        "verdict": "tops_over_common",
+        "belief": 1,
+        "ok": true,
+        "leaning": "tops_over_common"
+      },
+      {
+        "id": "P03",
+        "label": "outside",
+        "verdict": "unknown",
+        "belief": 0.9517,
+        "ok": true,
+        "leaning": "unknown"
+      },
+      {
+        "id": "P04",
+        "label": "outside",
+        "verdict": "unknown",
+        "belief": 0.9524,
+        "ok": true,
+        "leaning": "unknown"
+      },
+      {
+        "id": "P05",
+        "label": "keep_larger",
+        "verdict": "keep_larger",
+        "belief": 1,
+        "ok": true,
+        "leaning": "keep_larger"
+      },
+      {
+        "id": "P06",
+        "label": "outside",
+        "verdict": "unknown",
+        "belief": 0.9995,
+        "ok": true,
+        "leaning": "unknown"
+      },
+      {
+        "id": "P07",
+        "label": "tops_over_product",
+        "verdict": "tops_over_product",
+        "belief": 1,
+        "ok": true,
+        "leaning": "tops_over_product"
+      },
+      {
+        "id": "P08",
+        "label": "add_across",
+        "verdict": "add_across",
+        "belief": 1,
+        "ok": true,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P09",
+        "label": "outside",
+        "verdict": "unknown",
+        "belief": 0.9999,
+        "ok": true,
+        "leaning": "unknown"
+      },
+      {
+        "id": "P10",
+        "label": "tops_over_product",
+        "verdict": "tops_over_product",
+        "belief": 1,
+        "ok": true,
+        "leaning": "tops_over_product"
+      },
+      {
+        "id": "P11",
+        "label": "outside",
+        "verdict": "unknown",
+        "belief": 0.936,
+        "ok": true,
+        "leaning": "unknown"
+      },
+      {
+        "id": "P12",
+        "label": "correct",
+        "verdict": "correct",
+        "belief": 1,
+        "ok": true,
+        "leaning": "correct"
+      },
+      {
+        "id": "P13",
+        "label": "outside",
+        "verdict": "unsure",
+        "belief": 0.5022,
+        "ok": true,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P14",
+        "label": "convert_first_only",
+        "verdict": "convert_first_only",
+        "belief": 1,
+        "ok": true,
+        "leaning": "convert_first_only"
+      },
+      {
+        "id": "P15",
+        "label": "outside",
+        "verdict": "unsure",
+        "belief": 0.5021,
+        "ok": true,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P16",
+        "label": "outside",
+        "verdict": "add_across",
+        "belief": 0.9884,
+        "ok": false,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P17",
+        "label": "correct",
+        "verdict": "correct",
+        "belief": 1,
+        "ok": true,
+        "leaning": "correct"
+      },
+      {
+        "id": "P18",
+        "label": "keep_larger",
+        "verdict": "keep_larger",
+        "belief": 1,
+        "ok": true,
+        "leaning": "keep_larger"
+      },
+      {
+        "id": "P19",
+        "label": "outside",
+        "verdict": "keep_smaller",
+        "belief": 1,
+        "ok": false,
+        "leaning": "keep_smaller"
+      },
+      {
+        "id": "P20",
+        "label": "outside",
+        "verdict": "add_across",
+        "belief": 1,
+        "ok": false,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P21",
+        "label": "add_across",
+        "verdict": "add_across",
+        "belief": 1,
+        "ok": true,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P22",
+        "label": "multiply_across",
+        "verdict": "multiply_across",
+        "belief": 1,
+        "ok": true,
+        "leaning": "multiply_across"
+      },
+      {
+        "id": "P23",
+        "label": "add_across",
+        "verdict": "add_across",
+        "belief": 1,
+        "ok": true,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P24",
+        "label": "outside",
+        "verdict": "unknown",
+        "belief": 0.9997,
+        "ok": true,
+        "leaning": "unknown"
+      },
+      {
+        "id": "P25",
+        "label": "add_across",
+        "verdict": "add_across",
+        "belief": 1,
+        "ok": true,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P26",
+        "label": "add_across",
+        "verdict": "add_across",
+        "belief": 1,
+        "ok": true,
+        "leaning": "add_across"
+      },
+      {
+        "id": "P27",
+        "label": "correct",
+        "verdict": "correct",
+        "belief": 1,
+        "ok": true,
+        "leaning": "correct"
+      },
+      {
+        "id": "P28",
+        "label": "additive_scaling",
+        "verdict": "additive_scaling",
+        "belief": 1,
+        "ok": true,
+        "leaning": "additive_scaling"
+      },
+      {
+        "id": "P29",
+        "label": "tops_over_common",
+        "verdict": "tops_over_common",
+        "belief": 1,
+        "ok": true,
+        "leaning": "tops_over_common"
+      },
+      {
+        "id": "P30",
+        "label": "cross_add_bottoms",
+        "verdict": "cross_add_bottoms",
+        "belief": 1,
+        "ok": true,
+        "leaning": "cross_add_bottoms"
+      }
+    ]
+  },
+  "published": {
+    "items": 16,
+    "explained": 9,
+    "explainedByOneRuleOnly": 9,
+    "rows": [
+      {
+        "sum": "8/9+1/10",
+        "answer": "7/6",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": []
+      },
+      {
+        "sum": "2/3+3/10",
+        "answer": "5/13",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": [
+          "add_across"
+        ]
+      },
+      {
+        "sum": "8/9+1/10",
+        "answer": "9/19",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": [
+          "add_across"
+        ]
+      },
+      {
+        "sum": "5/7+2/8",
+        "answer": "2/5",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": []
+      },
+      {
+        "sum": "1/6+5/8",
+        "answer": "1/6",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": []
+      },
+      {
+        "sum": "1/4+5/7",
+        "answer": "1/2",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": []
+      },
+      {
+        "sum": "1/6+5/8",
+        "answer": "6/24",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": [
+          "tops_over_common"
+        ]
+      },
+      {
+        "sum": "1/4+5/7",
+        "answer": "6/7",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": [
+          "keep_larger"
+        ]
+      },
+      {
+        "sum": "1/9+3/4",
+        "answer": "4/6",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": []
+      },
+      {
+        "sum": "3/6+4/9",
+        "answer": "6/6",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": []
+      },
+      {
+        "sum": "1/9+3/4",
+        "answer": "4/19",
+        "source": "Abdul Ghani & Maat (2018)",
+        "url": "https://dergipark.org.tr/en/download/article-file/555551",
+        "rules": []
+      },
+      {
+        "sum": "1/2+3/4",
+        "answer": "4/6",
+        "source": "Siegler, Im, Schiller, Tian & Braithwaite (author manuscript, Annual Review of Developmental Psychology)",
+        "url": "https://par.nsf.gov/servlets/purl/10173002",
+        "rules": [
+          "add_across"
+        ]
+      },
+      {
+        "sum": "3/5+2/3",
+        "answer": "5/8",
+        "source": "Siegler, Im, Schiller, Tian & Braithwaite (author manuscript, Annual Review of Developmental Psychology)",
+        "url": "https://par.nsf.gov/servlets/purl/10173002",
+        "rules": [
+          "add_across"
+        ]
+      },
+      {
+        "sum": "3/5+4/5",
+        "answer": "7/10",
+        "source": "Siegler, Im, Schiller, Tian & Braithwaite (author manuscript, Annual Review of Developmental Psychology)",
+        "url": "https://par.nsf.gov/servlets/purl/10173002",
+        "rules": [
+          "add_across"
+        ]
+      },
+      {
+        "sum": "3/5+1/4",
+        "answer": "4/9",
+        "source": "Siegler, Im, Schiller, Tian & Braithwaite (author manuscript, Annual Review of Developmental Psychology)",
+        "url": "https://par.nsf.gov/servlets/purl/10173002",
+        "rules": [
+          "add_across"
+        ]
+      },
+      {
+        "sum": "1/3+1/4",
+        "answer": "2/7",
+        "source": "Siegler & Lortie-Forgues (2017), author manuscript",
+        "url": "https://eprints.whiterose.ac.uk/id/document/853195",
+        "rules": [
+          "add_across"
+        ]
+      }
+    ]
+  }
+}

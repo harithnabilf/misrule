@@ -37,21 +37,22 @@ I built it with Claude Code, whose AI agents did the research, code, interface, 
 
 **No real pupil has used it yet.** So here is what these numbers can and can't show.
 
-- **30 pupils invented by an AI agent that hadn't seen the rules.** The rule library was committed first, and a separate agent labelled the pupils from their descriptions alone. Of the 19 whose method was in the library (4 of them correct), it named all 19. Of the 11 it had no rule for, it correctly held back on 8 and **wrongly named a rule for 3**. Two of those three were switching between the right method and adding across. The third always kept the first bottom number, which looks the same as keeping the smaller one on most of that worksheet.
+- **30 pupils invented by an AI agent that hadn't seen the rules.** The rule library was committed first, and a separate agent labelled the pupils from their descriptions alone. Of the 19 whose method was in the library (4 of them correct), it named all 19. Of the 11 it had no rule for, it correctly held back on 8 and **wrongly named a rule for 3**. Two of those three were switching between the right method and adding across. The third always kept the first bottom number, which looks the same as keeping the smaller one on most of that worksheet. Those counts use all six answers from each pupil. The app stops asking as soon as it is 90% sure, and stopping that early **raises the false diagnoses from 3 to 7 of 11**. The envelope is the check on that, but asking more questions first is probably the better fix.
 - **Real handwriting is harder.** 11 wrong answers were read from the photographs of pupils' work printed in the Malaysian study. The library explains **4 of the 11**. The other seven include a pupil who subtracted an unrelated fraction to "simplify".
 - **4,500 simulated sessions per setting, with a slip on 1 question in 10.** It named the right rule 98.6% of the time after 2.2 questions on average, and the envelope was right 90% of the time. These simulated pupils follow my own ten rules, so this tests the arithmetic and the searching, not real children.
 - **Choosing questions adaptively barely helped.** A fixed worksheet took 2.3 questions and scored 99.0%. The reason turned out to be more useful than the feature: **3/4 + 1/6 gives a different answer for all ten wrong rules and for the right method**, while the more obvious 1/2 + 1/3 gives only 8 different answers across those eleven methods. A teacher can use that tomorrow without the app.
 
 ## Challenges
 
-The hardest limit comes from the research. Most pupils in Siegler and Pyke's study used different strategies on nearly identical problems. One of the five Malaysian pupils used three different rules for the bottom number. A tool that names one rule per child will sometimes be confidently wrong, and my three false diagnoses show it happening. That is why the envelope exists: it is a test Misrule can fail in front of the pupil.
+The hardest limit comes from the research. Most pupils in Siegler and Pyke's study used different strategies on nearly identical problems. One of the five Malaysian pupils used three different rules for the bottom number. A tool that names one rule per child will sometimes be confidently wrong, and the false diagnoses above show it happening. That is why the envelope exists: it is a test Misrule can fail in front of the pupil.
 
 ## What's next
 
-1. **Put it in front of real pupils.** Give a class a ten-sum worksheet, have a teacher label each script blind, and compare. The number I care about is how often the envelope is right for a real child. If it is under half, the one-rule idea is wrong and needs replacing.
-2. **Model switching.** Add "uses the right method on easy pairs, falls back on hard ones" as its own suspect, since that caused two of the three false diagnoses.
-3. **Grow the library from the seven handwritten answers it couldn't explain.**
-4. **Then subtraction and a Malay version**, only if step 1 holds up.
+1. **Ask for more evidence before naming a rule**, and measure what that costs in extra questions.
+2. **Put it in front of real pupils.** Give a class a ten-sum worksheet, have a teacher label each script blind, and compare. The number I care about is how often the envelope is right for a real child. If it is under half, the one-rule idea is wrong and needs replacing.
+3. **Model switching.** Add "uses the right method on easy pairs, falls back on hard ones" as its own suspect, since that caused two of the three false diagnoses even with all six answers.
+4. **Grow the library from the seven handwritten answers it couldn't explain.**
+5. **Then subtraction and a Malay version**, only if step 2 holds up.
 
 ## Sources I opened
 

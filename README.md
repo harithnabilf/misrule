@@ -26,7 +26,8 @@ No real pupil has used Misrule. `npm run eval` reproduces everything below; the 
 
 | Test | Result | What it can't show |
 | --- | --- | --- |
-| 30 pupils invented by an AI agent that hadn't seen the rules | 19 of 19 named when the method was in the library; 8 of 11 correctly not named when it wasn't; **3 wrongly named** | They are invented |
+| 30 pupils invented by an AI agent that hadn't seen the rules | 19 of 19 named when the method was in the library; 8 of 11 correctly not named when it wasn't; **3 wrongly named** (all six answers used) | They are invented |
+| The same pupils, stopping at the first verdict as the app does | 19 of 19 named; **7 of 11 wrongly named** | The app's envelope step is a further check that this row leaves out |
 | 11 real handwritten answers printed in Abdul Ghani & Maat (2018) | **4 of 11** explained by a rule in the library | Five pupils in one study |
 | Simulated pupils, 10% slips, 4,500 sessions | Right rule named 98.6%, after 2.2 questions; envelope right 90.0% | They follow our own rules, so this flatters it |
 | Same, with a fixed worksheet instead of chosen questions | 99.0%, after 2.3 questions | Choosing questions adaptively barely helps |
