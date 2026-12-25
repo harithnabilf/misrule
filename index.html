@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Misrule</title>
+<meta name="description" content="Works out the rule behind a wrong fraction answer, then predicts the next one.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23e3bd78'/%3E%3Cpath d='M2 6l14 12L30 6' fill='none' stroke='%238a642a' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Gochi+Hand&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-stage="start">
+<div class="col">
+  <header>
+    <p class="brand">Misrule</p>
+    <button type="button" id="restart" class="plain">Start again</button>
+  </header>
+  <main id="stage">
+    <section id="left"></section>
+    <aside id="right" aria-label="What the app is thinking">
+      <div id="env-slot"></div>
+      <div id="beliefs" hidden>
+        <h2>What it suspects</h2>
+        <ol id="belief-rows"></ol>
+      </div>
+    </aside>
+  </main>
+  <p id="live" class="sr" role="status" aria-live="polite"></p>
+  <section id="evidence" hidden></section>
+  <footer>
+    <p>Built by Harith Nabil with Claude Code for ConstructEd 2026. <a href="https://github.com/harithnabilf/misrule">Source on GitHub</a></p>
+  </footer>
+</div>
+<noscript><p>This page needs JavaScript to run.</p></noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>
