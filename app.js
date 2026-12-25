@@ -151,7 +151,7 @@ function open(ans) {
     $('#next').onclick = breakRule;
   } else {
     stage('opened', `<h1>I got that one wrong.</h1>${line}
-      <p>I expected ${plain(guess)} and you wrote ${plain(ans)}. That is useful: I've added your answer to what I know and changed my mind about the rules on the right.</p>
+      <p>I expected ${plain(guess)} and you wrote ${plain(ans)}. That counts against the rule I had in mind. The list on the right shows what I think now.</p>
       <button type="button" id="next" class="main">Carry on</button>`, `Missed. I wrote ${plain(guess)} and you wrote ${plain(ans)}.`);
     $('#next').onclick = () => afterAnswer(E.verdict(S.engine));
   }
@@ -217,6 +217,9 @@ const MOVES = {
   additive_scaling: 'Fold a strip to show 1/2 = 2/4 = 3/6 and ask what happens to the top each time the bottom doubles.',
 };
 
+// What the suspected rule predicts for this pupil, in the form they showed (always, or only when the bottoms differ).
+const rulePredicts = q => S.engine.hs.filter(h => h.rule === S.rule.id).sort((x, y) => y.p - x.p)[0].predict(q);
+
 function done(ans) {
   const q = S.q, r = S.rule, right = E.sameValue(ans, E.correctAnswer(q)), old = E.sameValue(ans, r.f(q));
   const said = right ? "That answer doesn't follow the old rule." : old ? 'That is the old rule again.' : "Not right yet, but it isn't the old rule either.";
@@ -226,12 +229,12 @@ function done(ans) {
   const after = `After seeing the rule break: ${sumText(q)}, wrote ${plain(ans)}. ${right ? 'Right.' : old ? 'The old rule again.' : 'Wrong, but not the old rule.'}`;
   const caveat = `Based on ${count} answers. Pupils do switch methods, so treat this as a lead to check.`;
   const demo = S.card ? 'Demo: someone was playing a wrong-rule card, so this is not a real pupil.' : '';
-  const text = ['Note for the teacher', demo, `Rule: ${r.name}. ${r.says}`, 'Questions asked:', ...hs.map(h => `  ${sumText(h.q)}: wrote ${plain(h.ans)}, rule predicts ${plain(r.f(h.q))}`), env, after, `Next: ${MOVES[r.id]}`, caveat].filter(Boolean).join('\n');
+  const text = ['Note for the teacher', demo, `Rule: ${r.name}. ${r.says}`, 'Questions asked:', ...hs.map(h => `  ${sumText(h.q)}: wrote ${plain(h.ans)}, rule predicts ${plain(rulePredicts(h.q))}`), env, after, `Next: ${MOVES[r.id]}`, caveat].filter(Boolean).join('\n');
   stage('done', `<h1>${said}</h1><p class="sub">${more}</p>
     <article id="note"><h2>Note for the teacher</h2>${demo ? `<p class="small">${demo}</p>` : ''}
       <p><b>${r.name}.</b> ${r.says}</p>
       <table><thead><tr><th scope="col">Question</th><th scope="col">Wrote</th><th scope="col">Rule predicts</th></tr></thead><tbody>
-      ${hs.map(h => `<tr><td>${sumText(h.q)}</td><td class="hand">${plain(h.ans)}</td><td>${plain(r.f(h.q))}</td></tr>`).join('')}</tbody></table>
+      ${hs.map(h => `<tr><td>${sumText(h.q)}</td><td class="hand">${plain(h.ans)}</td><td>${plain(rulePredicts(h.q))}</td></tr>`).join('')}</tbody></table>
       <p>${env} ${after}</p><p><b>Next:</b> ${MOVES[r.id]}</p><p class="small">${caveat}</p></article>
     <div class="row"><button type="button" id="note-copy" class="second">Copy note</button><button type="button" id="next" class="main">Start again</button></div>`, `${said} ${more}`);
   $('#next').onclick = showStart;
