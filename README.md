@@ -54,4 +54,4 @@ npx serve .     # or any static server
 
 ## Credits
 
-By Harith Nabil, built with Claude Code and its AI agents (research, code, tests, evaluation, video). Fonts: Andika (SIL) and Gochi Hand, from Google Fonts. The demo video uses a synthetic voice (edge-tts). MIT licence.
+Created by Harith Nabil. Fonts: Andika (SIL) and Gochi Hand, from Google Fonts. The demo video uses a synthetic voice (edge-tts). MIT licence.
