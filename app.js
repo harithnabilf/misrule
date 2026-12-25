@@ -296,8 +296,8 @@ async function evidence() {
       <thead><tr><th scope="col">How questions are chosen</th><th scope="col">Right rule named</th><th scope="col">Questions needed (mean)</th></tr></thead>
       <tbody>${['adaptive', 'worksheet', 'random'].map(m => rows.find(x => x.method === m)).filter(Boolean).map(x => `<tr><th scope="row">${names[x.method]}</th><td>${p(x.named)}</td><td>${x.meanQuestions.toFixed(1)}</td></tr>`).join('')}</tbody></table>
       <p class="small">Simulated pupils follow our own rules, so that number flatters it.</p>
-      <ul><li><b>${b.pupils} invented pupils.</b> An AI agent that hadn't seen the rules made them up. ${b.inLibrary} used a rule this app knows, and it named ${b.named} of those correctly and ${b.wrongRuleNamed} wrongly. ${b.outsideLibrary} did something else: it held back on ${b.correctlyNotNamed} and wrongly named a rule for ${b.falselyNamed}.</li>
-      <li><b>${pub.items} published wrong answers.</b> At least one of its rules explains ${pub.explained}. Exactly one rule explains ${pub.explainedByOneRuleOnly}.</li></ul>`;
+      <ul><li><b>${b.pupils} invented pupils.</b> An AI agent that hadn't seen the rules made them up. ${b.inLibrary} used a rule this app knows, and it named ${b.named} of those correctly and ${b.wrongRuleNamed} wrongly. ${b.outsideLibrary} did something else: it held back on ${b.correctlyNotNamed} and wrongly named a rule for ${b.falselyNamed}.${b.stopAtFirstVerdict ? ` That uses six answers from each. Stopping at the first verdict, as this app does before the envelope, it wrongly names ${b.stopAtFirstVerdict.falselyNamed} of the ${b.outsideLibrary}.` : ''}</li>
+      <li><b>${pub.items} published wrong answers.</b> At least one of its rules explains ${pub.explained}. Of the 11 read from real pupils' handwriting, its rules explain 4. The other ${pub.items - 11} are examples the authors give.</li></ul>`;
     el.hidden = false;
   } catch { /* no results file: the section stays hidden */ }
 }

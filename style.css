@@ -55,11 +55,11 @@ button.plain{border-color:transparent;font-weight:400;padding:6px 10px;text-deco
 #beliefs{background:#fff;padding:0 0 4px}
 #beliefs h2{margin:0 0 6px}
 #belief-rows{list-style:none;margin:0;padding:0;position:relative;height:312px}
-#belief-rows li{position:absolute;inset:0 0 auto;height:26px;display:grid;grid-template-columns:248px 1fr 44px;gap:8px;align-items:center;font-size:14.5px;line-height:26px;transform:translateY(calc(var(--i)*26px));transition:transform .5s ease}
+#belief-rows li{position:absolute;inset:0 0 auto;height:26px;display:grid;grid-template-columns:272px 1fr 44px;gap:8px;align-items:center;font-size:14.5px;line-height:26px;transform:translateY(calc(var(--i)*26px));transition:transform .5s ease}
 .who{white-space:nowrap}.pc{text-align:right;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
 .track{height:12px;border-bottom:1px solid var(--p1)}
 .bar{display:block;height:12px;background:var(--p1);transition:width .5s ease}
-li.named{font-weight:700}li.named .bar{background:var(--ink)}li.named .pc{color:var(--ink)}
+li.named{color:var(--ink)}li.named .pc{font-weight:700}li.named .bar{background:var(--ink)}li.named .pc{color:var(--ink)}
 /* envelope */
 #env-slot{min-height:0}
 .env-say{height:84px;margin:0;font-size:19px;display:flex;align-items:center;font-weight:700}
@@ -121,7 +121,7 @@ table{border-collapse:collapse}
 #evidence ul{padding-left:20px}
 footer{padding:14px 0 28px;font-size:15px}footer p{margin:0}
 a{color:var(--ink)}
-@media (max-width:1180px){.col{width:auto;padding:0 28px 0 56px}.col::before{left:28px}main{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 42px}#belief-rows li{grid-template-columns:236px 1fr 40px}}
+@media (max-width:1180px){.col{width:auto;padding:0 28px 0 56px}.col::before{left:28px}main{grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:0 42px}#belief-rows li{grid-template-columns:260px 1fr 40px;font-size:14px}}
 @media (max-width:940px){
  body{background-position:0 0}.col{padding:0 14px 0 26px}.col::before{left:13px}
  header{height:56px}main{grid-template-columns:minmax(0,1fr);gap:28px;min-height:0;padding-bottom:28px}
@@ -132,7 +132,7 @@ a{color:var(--ink)}
  [data-stage=start] #env-slot{padding:10px 0 0}[data-stage=start] .envelope{transform:rotate(-4deg)}
  #verdict-stamp{left:215px;font-size:22px}
  .mid{flex-wrap:wrap}.mid .frac{min-width:32px;font-size:28px}.mid .op{width:28px;font-size:26px}.mid .small{margin-left:14px}
- #sofar ul{gap:0 20px}#belief-rows li{grid-template-columns:232px 1fr 38px;gap:6px;font-size:14px}
+ #sofar ul{gap:0 20px}#belief-rows li{grid-template-columns:240px 1fr 38px;gap:6px;font-size:13px}
  #note{padding:12px 14px}#note th,#note td{padding-right:16px}#evidence th,#evidence td{padding-right:14px}
  .strip.box .frac{font-size:18px}
 }
