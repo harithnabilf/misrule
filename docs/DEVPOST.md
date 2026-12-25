@@ -1,6 +1,6 @@
 Ask a pupil for 3/4 + 1/6 and they write **4/10**. Mark it wrong and they learn one thing: it was wrong. They don't learn that they added the tops and added the bottoms, that this is a rule they will use again, or why it can't work.
 
-**Misrule works out which wrong rule is behind the answer. Then it writes down the pupil's next wrong answer, seals it in an envelope, and lets them find out it was right.**
+**Misrule works out which wrong rule is behind the answer. Then it writes down the pupil's next wrong answer, seals it in an envelope, and opens it once they have answered.**
 
 [Try it](https://harithnabilf.github.io/misrule/) (no login). If you can already add fractions, choose "Play a wrong rule": you get a secret card with a wrong rule on it, and the engine only ever sees your answers.
 
@@ -31,7 +31,7 @@ When it is confident that no rule fits, it says "I can't name this one". When no
 
 It is plain HTML, CSS and JavaScript on GitHub Pages. There is no AI model in the app, no account and no server, and answers never leave the browser. The engine is about 170 lines: the rules, Bayesian updating, and the search for questions and breaking cases. Each rule is a small function that produces a wrong answer, and there is an allowance for slips and an explicit "no rule I know". Every diagnosis can be checked by hand.
 
-I built it with Claude Code, whose AI agents did the research, code, interface, tests, evaluation and video. The narrator's voice is synthetic (edge-tts), and the fonts are Andika and Gochi Hand.
+I built it with Claude Code, whose AI agents did the research, code, interface, tests and evaluation. The fonts are Andika and Gochi Hand.
 
 ## Does it work? What was measured
 
