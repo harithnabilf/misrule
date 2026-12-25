@@ -4,7 +4,7 @@ A pupil writes 3/4 + 1/6 = 4/10. Misrule works out **which wrong rule** produced
 
 ![The sealed envelope opens and matches the wrong answer](docs/shot-1-envelope.png)
 
-**Demo video (90 s):** https://youtu.be/S9_oi3lfSKg
+**Demo video (90 s):** https://youtu.be/l86zt4JVyMw
 
 **Live:** https://harithnabilf.github.io/misrule/ (no login, no AI model, and your answers never leave the browser)
 
